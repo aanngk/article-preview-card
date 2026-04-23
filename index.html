@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Preview Card</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ecf2f8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      max-width: 730px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(201, 213, 225, 0.5);
+    }
+
+    .card__image {
+      width: 285px;
+      flex-shrink: 0;
+      background-image: url('assets/images/blog_image.png');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card__content {
+      padding: 32px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .card__title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #48556a;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .card__description {
+      font-size: 13px;
+      color: #6d7f97;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .card__author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .card__avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .card__name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #48556a;
+    }
+
+    .card__date {
+      font-size: 13px;
+      color: #9daec2;
+    }
+
+    .share-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #ecf2f8;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #6d7f97;
+      transition: all 0.3s;
+    }
+
+    .share-btn:hover,
+    .share-btn.active {
+      background-color: #6d7f97;
+      color: #ffffff;
+    }
+
+    .share-menu {
+      position: absolute;
+      bottom: 70px;
+      right: -45px;
+      background-color: #48556a;
+      border-radius: 10px;
+      padding: 18px 36px;
+      display: none;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 10px 20px rgba(201, 213, 225, 0.5);
+    }
+
+    .share-menu.show {
+      display: flex;
+    }
+
+    .share-menu::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #48556a;
+    }
+
+    .share-menu__label {
+      color: #9daec2;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .share-menu__icons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .share-menu__icons a {
+      color: #ffffff;
+      font-size: 18px;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .share-menu__icons a:hover {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <article class="card">
+    <div class="card__image"></div>
+
+    <div class="card__content">
+      <div>
+        <h2 class="card__title">Waymo Is A Trillion-Dollar Opportunity. Google Just Needs To Seize It</h2>
+        <p class="card__description">
+          The self-driving tech unit is expanding but if Alphabet pushed harder, Waymo could dominate a new market with the potential to generate more revenue than its ad business.
+        </p>
+      </div>
+
+      <div class="card__footer">
+        <div class="card__author">
+          <img src="assets/images/avatar-femail.png" alt="Author" class="card__avatar">
+          <div>
+            <p class="card__name">Кара Ангеліна</p>
+            <p class="card__date">01 Sept 2026</p>
+          </div>
+        </div>
+
+        <button class="share-btn" id="shareBtn" aria-label="Share">➤</button>
+
+        <div class="share-menu" id="shareMenu">
+          <span class="share-menu__label">Share</span>
+          <div class="share-menu__icons">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Pinterest">📌</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    const shareBtn = document.getElementById('shareBtn');
+    const shareMenu = document.getElementById('shareMenu');
+
+    shareBtn.addEventListener('click', () => {
+      shareMenu.classList.toggle('show');
+      shareBtn.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
